@@ -34,7 +34,7 @@ imports:
   - { resource: custom/common.yml, ignore_errors: true }
 
 parameters:
-  inpost.izi.container_version: '3.5.0'
+  inpost.izi.container_version: '3.6.0'
 
 services:
   _defaults:
