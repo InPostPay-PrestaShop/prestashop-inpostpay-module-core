@@ -69,7 +69,7 @@ final class ExtensionViewFactory
             if ($version = $this->getInstalledVersion($extension->getName())) {
                 $extView->setUpgradeable(\Tools::version_compare($version, $extView->getVersion()));
                 $view->addInstalled($extView);
-            } elseif (null !== $this->getInstalledVersion($extension->getModule())) {
+            } elseif (null !== $extension->getModule() && null !== $this->getInstalledVersion($extension->getModule())) {
                 $view->addRecommended($extView);
             } else {
                 $view->addOther($extView);

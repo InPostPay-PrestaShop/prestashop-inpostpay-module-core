@@ -131,11 +131,11 @@ final class InstallExtensionHandler
             try {
                 $result = $this->moduleManager->install(...$args);
             } catch (\Exception $e) {
-                $result = false;
+                throw new RuntimeException('Could not install the module.', 0, $e);
             }
 
             if (!$result) {
-                throw new RuntimeException('Could not install the module.', 0, $e ?? null);
+                throw new RuntimeException(\sprintf('Could not install the module: %s', $this->moduleManager->getError($name)));
             }
         }
     }
