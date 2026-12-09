@@ -1,6 +1,6 @@
 parameters:
   inpost.izi.extensions_service_options:
-    url: 'https://dokumentacja-inpost.atlassian.net/wiki/download/attachments/1249509380/modules.json'
+    url: 'https://inpostpay-prestashop.github.io/prestashop-inpostpay-extensions/v1/modules.json'
     max_redirects: 10
 
 services:
