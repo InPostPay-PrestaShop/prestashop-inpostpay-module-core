@@ -8,10 +8,14 @@ use izi\prestashop\Analytics\BasketAnalyticsInterface;
 use izi\prestashop\Analytics\BasketAnalyticsParams;
 use izi\prestashop\Analytics\Cookie\CookieExtractorInterface;
 use izi\prestashop\Analytics\Parameters;
+use Psr\Log\LoggerAwareInterface;
+use Psr\Log\LoggerAwareTrait;
 use Symfony\Component\HttpFoundation\Request;
 
-final class BasketAnalyticsFactory implements BasketAnalyticsFactoryInterface
+final class BasketAnalyticsFactory implements BasketAnalyticsFactoryInterface, LoggerAwareInterface
 {
+    use LoggerAwareTrait;
+
     private const PARAM_NAMES = [
         Parameters::GOOGLE_CLICK_ID,
         Parameters::FACEBOOK_CLICK_ID,
@@ -62,12 +66,28 @@ final class BasketAnalyticsFactory implements BasketAnalyticsFactoryInterface
             }
 
             $value = $extractor->extract($request);
-            $params = $params->withParameter($name, $value);
+            $params = $this->addParameter($params, $name, $value);
         }
 
         foreach ($this->extractorsByName as $name => $extractor) {
             $value = $extractor->extract($request);
-            $params = $params->withParameter($name, $value);
+            $params = $this->addParameter($params, $name, $value);
+        }
+
+        return $params;
+    }
+
+    private function addParameter(BasketAnalyticsParams $params, string $name, ?string $value): BasketAnalyticsParams
+    {
+        if (null === $value || Parameters::isValidValue($value)) {
+            return $params->withParameter($name, $value);
+        }
+
+        if (null !== $this->logger) {
+            $this->logger->debug('Ignoring invalid value of analytics parameter "{name}".', [
+                'name' => $name,
+                'value' => $value,
+            ]);
         }
 
         return $params;

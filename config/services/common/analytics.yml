@@ -59,6 +59,8 @@ services:
     public: false
     arguments:
       - !tagged inpost.izi.analytics.param_extractor
+    calls:
+      - { method: setLogger, arguments: [ '@inpost.izi.general_logger' ] }
 
   izi\prestashop\Analytics\EventListener\UpdateBasketAnalyticsListener:
     class: izi\prestashop\Analytics\EventListener\UpdateBasketAnalyticsListener
