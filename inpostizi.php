@@ -70,7 +70,7 @@ class InPostIzi extends PaymentModule implements WidgetInterface
     public function __construct()
     {
         $this->name = 'inpostizi';
-        $this->version = '2.8.0';
+        $this->version = '2.8.1';
         $this->author = 'InPost S.A.';
         $this->tab = 'payments_gateways';
 
