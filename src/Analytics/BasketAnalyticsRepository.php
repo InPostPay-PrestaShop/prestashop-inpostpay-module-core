@@ -85,11 +85,15 @@ class BasketAnalyticsRepository implements BasketAnalyticsRepositoryInterface
 
     private function mapParameters(BasketAnalytics $analytics): array
     {
-        return [
+        $data = [
             'gclid' => $analytics->getGclid(),
             'fbclid' => $analytics->getFbclid(),
             'client_id' => $analytics->getClientId(),
             'ttclid' => $analytics->getTikTokClickId(),
         ];
+
+        return array_map(static function (?string $value) {
+            return null === $value ? null : pSQL($value);
+        }, $data);
     }
 }
