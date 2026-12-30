@@ -60,6 +60,8 @@ services:
     class: izi\prestashop\Analytics\Factory\BasketAnalyticsFactory
     arguments:
       - !tagged inpost.izi.analytics.param_extractor
+    calls:
+      - { method: setLogger, arguments: [ '@inpost.izi.logger' ] }
 
   izi\prestashop\Analytics\EventListener\UpdateBasketAnalyticsListener:
     class: izi\prestashop\Analytics\EventListener\UpdateBasketAnalyticsListener

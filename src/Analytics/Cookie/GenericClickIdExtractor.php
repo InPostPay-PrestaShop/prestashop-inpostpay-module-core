@@ -6,6 +6,7 @@ namespace izi\prestashop\Analytics\Cookie;
 
 use izi\prestashop\Analytics\Cookie\Factory\CookieFactoryInterface;
 use izi\prestashop\Analytics\Cookie\Repository\CookieRepositoryInterface;
+use izi\prestashop\Analytics\Parameters;
 use Symfony\Component\HttpFoundation\Request;
 
 class GenericClickIdExtractor implements CookieExtractorInterface, CookiePersisterInterface, CookieEraserInterface
@@ -63,7 +64,9 @@ class GenericClickIdExtractor implements CookieExtractorInterface, CookiePersist
 
     public function persist(Request $request): void
     {
-        if (null === $value = $request->query->get($this->queryParameter)) {
+        $value = $request->query->all()[$this->queryParameter] ?? null;
+
+        if (!Parameters::isValidValue($value)) {
             return;
         }
 
