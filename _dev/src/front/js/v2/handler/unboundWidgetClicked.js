@@ -1,6 +1,7 @@
 import getBindingApiKey from './getBindingApiKey';
 import selectorsMap from '../../shared/map/selectorsMap';
 import addToCartHandler from './addToCartHandler';
+import customAddToCart from './customAddToCart';
 import WidgetError from '../error/WidgetError';
 
 const getProductFormData = (form) => {
@@ -47,6 +48,20 @@ const unboundWidgetClicked = (productId) =>
   new Promise((resolve, reject) => {
     if (!productId) {
       handleBindingApiKey(true)
+        .then((key) => {
+          resolve(key);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+
+      return;
+    }
+
+    const customBinding = customAddToCart(productId);
+
+    if (customBinding) {
+      customBinding
         .then((key) => {
           resolve(key);
         })

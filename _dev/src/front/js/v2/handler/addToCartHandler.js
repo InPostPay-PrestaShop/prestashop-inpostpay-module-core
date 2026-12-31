@@ -1,4 +1,5 @@
 import useHttpRequest from '../http/base/useHttpRequest';
+import emitUpdateCart from './emitUpdateCart';
 import getBindingApiKey from './getBindingApiKey';
 import handleAddToCartException from '../../shared/handler/handleAddToCartException';
 import UndeliverableProductError from '../error/UndeliverableProductError';
@@ -24,22 +25,16 @@ const addToCartHandler = async (formData) => {
     throw new UndeliverableProductError({ cause: error });
   }
 
-  try {
-    prestashop.emit('updateCart', {
-      reason: {
-        idProduct: resp.id_product,
-        idProductAttribute: resp.id_product_attribute,
-        idCustomization: resp.id_customization,
-        cart: resp.cart,
-        linkAction: 'inpostizi-widget-bind',
-      },
-      resp,
-    });
-  } catch (err) {
-    // Listener failures must not affect widget flow
-    // eslint-disable-next-line no-console
-    console.error('updateCart listener failed', err);
-  }
+  emitUpdateCart(
+    {
+      idProduct: resp?.id_product,
+      idProductAttribute: resp?.id_product_attribute,
+      idCustomization: resp?.id_customization,
+      cart: resp?.cart,
+      linkAction: 'inpostizi-widget-bind',
+    },
+    resp,
+  );
 
   return getBindingApiKey();
 };
