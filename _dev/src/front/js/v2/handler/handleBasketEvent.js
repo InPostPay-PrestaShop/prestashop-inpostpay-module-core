@@ -1,18 +1,5 @@
 import getConfirmationUrlRequest from '../http/getConfirmationUrlRequest';
-import getCartRequest from '../http/getCartRequest';
-
-/**
- * @return {Promise<object>}
- */
-const getCart = async () => {
-  try {
-    return await getCartRequest();
-  } catch (e) {
-    return {
-      cart: window.prestashop.cart,
-    };
-  }
-};
+import getCart from './getCart';
 
 const handleBasketEvent = async (event) => {
   if (event === 'basketProductChanged' || event === 'basketDeleted') {
